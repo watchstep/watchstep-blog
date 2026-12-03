@@ -2,7 +2,8 @@
 title: "👨‍🎨 LLM Interview Questions (Updating)"
 date: 2026-12-03T00:00:00+09:00
 draft: false
-categories: ["LLM"]
+weight: 50
+categories: ["LLM", "Interview"]
 tags: ["LLM", "Interview"]
 ---
 
@@ -17,7 +18,7 @@ tokenization(토큰화)는 텍스트를 더 작은 단위인 token으로 쪼개�
 
 language model에 있어 tokenization과 embedding은 필수적이다. 모델이 raw data 자체를 바로 입력받을 수 없기 때문에 tokenization한 후, embedding을 통해 수치 표현으로 변환하는 과정이 필요하다.
 
-<img width="500" height="auto" alt="" src="image_1.png" />
+<img width="400" height="auto" alt="" src="image_1.png" />
 
 [https://platform.openai.com/tokenizer](https://platform.openai.com/tokenizer)
 
@@ -43,7 +44,7 @@ tokenizer는 입력 텍스트를 처리하는 encoding과 출력 토큰를 다�
 
 *downstream performance는 pretrained model을 하위 특정 테스크에 적용했을 때의 성능을 의미함.
 
-<img width="500" height="auto" alt="" src="image_2.png" />
+<img width="400" height="auto" alt="" src="image_2.png" />
 
 ## 2/ How do LLMs manage out-of-vocabulary (OOV) words?
 
@@ -71,33 +72,25 @@ LLM에서 embedding은 보통 학습 사전에 random initialization된다. 이�
 
 ## 4/ What is n-gram?
 
-n-gram : 이전 단어를 기반으로 문장의 다음 단어를 예측하는 n-gram
+n-gram은 '연속된 n개의 토큰 묶음'이다. 두 개의 토큰을 묶으면 bigram, 세 개의 토큰을 묶음녀 trigram이라 부른다.
 
-n-gram 모델은 단어 예측 빈도 사용
-학습을 통해 이전 단어 다음에 나오는 가장 빈번하게 사용되는 다음 단어를 찾아 출력 (다만, 맥락과 문법을 이해하는데 부족)
+n-gram language model은 바로 직전의 n-1개의 토큰을 기반으로, 다음 토큰을 예측하는 언어 모델이다. (bigram 모델이면, 바로 앞의 토큰 하나를 보고, 다음 토큰을 예측.)
+n-gram language model은 Statistical Language Model로, 단어 등장 빈도를 바탕으로, 그 다음으로 가장 빈번하게 사용되는 단어를 찾아 출력한다. 
+그러다보니, 문맥과 문법을 이해하기가 어렵다. (단순히 단어가 얼마나 등장했는지를 고려하기 때문.)
 
-n-gram 모델 성능 개선하기 위해 RNN Long term short memory 신경망 등
-
-언어 모델은 N-gram, RNN, LSTM 거쳐 트랜스포머 기반 아키텍처로 발전
-
-LLM은 거대한 언어 모델, 방대한 양의 텍스트 데이터를 기반으로 언어를  이해하고 생성하는 모델.
-
-LLMs use transformer architectures, massive datasets, and unsupervised pretraining,
-unlike statistical models (e.g., N-grams) that rely on simpler, supervised methods. LLMs
-handle long-range dependencies, contextual embeddings, and diverse tasks, but require
-significant computational resources.
+n-gram 모델 이후로, RNN, LSTM 을 거쳐 Transformer 기반 모델로 발전하면서, 문장의 의미나 관계를 반영해 다음 단어를 예측할 수 있게 되었다.
 
 ## 5/ How does the attention mechanism function in transformer models?
 
 🧐 **Transformer에 관하여 [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)에서 자세히 다루고 있으므로 참고하길 바란다.**
 
-<img width="500" height="auto" alt="" src="image_3.png" />
+<img width="450" height="auto" alt="" src="image_3.png" />
 
 ---
 
 Transformer 논문 제목이 [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762)인 것과 같이 attention은 transformer에 있어 매우 중요한 매커니즘이다. (*비틀즈의 ‘All You Need Is Love’ 노래에서 논문 제목을 참고했다고 한다.)
 
-<img width="500" height="auto" alt="" src="image_4.png" />
+<img width="450" height="auto" alt="" src="image_4.png" />
 
 오른쪽 transformer 블록을 보면, 보통 attention layer와 feedforward layer로 구성되어 있다.
 
@@ -109,14 +102,16 @@ language model에게 context는 무척 중요하다.
 
 *또한 생성형 모델은 보통 한 번에 하나의 토큰을 생성하는데, attention을 통해 하나의 특정 토큰을 처리할 때 문맥을 통합하도록 도와준다.*
 
-<img width="500" height="auto" alt="" src="image_5.png" />
+<img width="450" height="auto" alt="" src="image_5.png" />
 
 1. **관련성 점수 계산:** 현재 토큰이 참고할 수 있는 다른 토큰들과의 관련성 점수 계산.
 2. **정보 통합:** 계산된 관련성 점수를 가중치로 사용해 다른 토큰들에서 얻은 정보를 가중합하고, 현재 토큰의 새로운 출력 벡터 계산.
 
-## 6/ How does the dot product contribute to self-attention?
-7/ How is the softmax function applied in attention mechanisms?  
-8/ How are attention scores calculated in transformers?
+## 6–8/ Scaled dot-product attention {#6-how-does-the-dot-product-contribute-to-self-attention}
+
+- 6/ How does the dot product contribute to self-attention?
+- 7/ How is the softmax function applied in attention mechanisms?
+- 8/ How are attention scores calculated in transformers?
 
 $$
 Attention(Q,K,V)=softmax(\frac{QK^T}{\sqrt{d}})V
@@ -139,7 +134,7 @@ $softmax( \centerdot )$: $softmax$를 적용해 점수의 합이 1이 되도록 
 
 이와 같이 계산된 attention weight를 사용해 각 토큰의 value $V$에 가중합하여 관련성이 더 높은, 즉 문맥적으로 더 중요한 토큰 정보를 더 많이 반영한 출력 벡터 계산. 
 
-<img width="500" height="auto" alt="" src="image_6.png" />
+<img width="400" height="auto" alt="" src="image_6.png" />
 
 [https://flow.byhand.ai/self-attention?utm_source=substack&utm_medium=email](https://flow.byhand.ai/self-attention?utm_source=substack&utm_medium=email)
 
@@ -162,7 +157,7 @@ No, key dimension은 각 토큰이 가진 query, key 벡터의 길이다. 따라
 
 ## 9/ What is multi-head attention, and how does it enhance LLMs?
 
-<img width="500" height="auto" alt="" src="image_7.png" />
+<img width="450" height="auto" alt="" src="image_7.png" />
 
 $$
 MultiHead(Q, K, V) = Concat(Attention(Q_1, K_1, V_1), ..., Attention(Q_h, K_h, V_h))W^O
@@ -178,18 +173,31 @@ Multi-Head Attention은 서로 다른 projection을 사용한 ( 즉, 서로 다�
 
 ## 12/ What are Seq2Seq models?
 
-<img width="500" height="auto" alt="" src="image_8.png" />
+<img width="450" height="auto" alt="" src="image_8.png" />
 
 [https://medium.com/@fraidoonomarzai99/seq2seq-encoder-decoder-and-attention-mechanism-in-depth-417ef88037f1](https://medium.com/@fraidoonomarzai99/seq2seq-encoder-decoder-and-attention-mechanism-in-depth-417ef88037f1)
 
 Seqeunce-to-Sequence; Seq2Seq 모델은 말그대로 하나의 sequence를 입력받아 다른 sequence로 출력하는 모델이다. 예를 들어 기계 번역과 같이 한국어 문장을 영어 문장으로 번역하는 데 사용된다.
 
-Seq2Seq 모델은 encoder-decoder 아키텍처로 되어 있다.
+전통적인 Seq2Seq 모델은 RNN 기반의 enoder-decoder 아키텍처로 되어 있다.
 
-- encoder: input sequence를
-- decoder: context vector를 output sequence로 생성.
+- **Encoder**: input sequence의 토큰을 순차적으로 입력받아 hidden state를 업데이트한다. 마지막 hidden state를 context vector로 사용해, input sequence 정보를 하나의 벡터로 압축한다. 
+- **Decoder**: encoder로부터 context vector를 전달받아 output sequence를 생성한다. 이전에 생성한 토큰을 다시 입력받아 다음 토큰을 예측한다. 위 그림을 기준으로 설명하자면, W를 입력받아 X를 생성하고, 생성한 X를 다시 입력하여 Y를 생성한다. 문장의 끝을 나타내는 <EOS> 토큰이 생성될 때까지 이 과정을 반복한다.
 
-전통적인 Seq2Seq은 RNN 기반으로 long term dependency 문제로, vanishing gradient로 인해 긴 입력이 들어오면 앞부분의 정보가 뒤의 정보까지 제대로 전달되지 않아 학습이 안 되는 문제가 있다. 
+그러나 전통 Seq2Seq은 다음과 같은 한계가 있다.
+- **Infromation Bottleneck**: input sequence의 길이와 상관없이 입력 정보를 고정된 크기의 context vector에 압축해야 한다. 그래서 입력 길이가 길어질수록 필요한 정보를 보존하기 어렵다.
+- **Long-term Dependecy**: vanishing gradient(backpropagation 중 gradient가 점점 작아져 학습 신호가 약해지는 문제)로 인해 긴 입력이 들어오면 앞부분의 정보가 뒤의 정보까지 제대로 전달되지 않아 학습이 안 되는 문제가 있다. 그래서 멀리 떨어진 토큰 간의 관계를 학습하기 어려워진다.
+
+<img width="450" height="auto" alt="기본 Seq2Seq와 Attention 기반 Seq2Seq 비교" src="image_9.png" />
+
+이러한 문제를 완화하기 위해 LSTM, GRU과 같은 모델이 나왔었다.
+이후 Attention 기반 Seq2Seq 모델은 decoder가 encoder의 모든 hidden state를 사용하여 decoder의 각 토큰 생성 시점마다 새로운 context vector를 계산한다. (하나의 고정된 context vector에 의존하지 않음)
+
+- 위 그림에서 $h_1, \dots, h_T$는 encoder가 각 입력 토큰을 처리한 후 얻은 hidden state이며, $s_t$는 decoder의 t번째 hidden state이다.
+- decoder의 이전 hidden state($s_{t-1}$)와 encoder의 각 hidden state 간의 relevance(attention score)을 계산한다.
+- attention score에 softmax 함수를 적용해, 합이 1이 되는 attention weight($\alpha_{t,i}$)를 계산한다.
+- 각 encoder hidden state에 attention weight를 곱한 후 합산해 context vector를 생성한다.
+- decoder는 계산된 context vector를 활용하여 다음 토큰($y_t$)을 예측한다.
 
 ## 13/ How do transformers improve on traditional Seq2Seq models?
 
