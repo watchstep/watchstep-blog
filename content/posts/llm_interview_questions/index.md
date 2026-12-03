@@ -192,11 +192,11 @@ Seqeunce-to-Sequence; Seq2Seq 모델은 말그대로 하나의 sequence를 입�
 
 이러한 문제를 완화하기 위해 LSTM, GRU과 같은 모델이 나왔었다.
 이후 Attention 기반 Seq2Seq 모델은 decoder가 encoder의 모든 hidden state를 사용하여 decoder의 각 토큰 생성 시점마다 새로운 context vector를 계산한다. (하나의 고정된 context vector에 의존하지 않음)
+위 그림에서 $h_1, \dots, h_T$는 encoder가 각 입력 토큰을 처리한 후 얻은 hidden state이며, $s_t$는 decoder의 t번째 hidden state이다.
 
-- 위 그림에서 $h_1, \dots, h_T$는 encoder가 각 입력 토큰을 처리한 후 얻은 hidden state이며, $s_t$는 decoder의 t번째 hidden state이다.
 - decoder의 이전 hidden state($s_{t-1}$)와 encoder의 각 hidden state 간의 relevance(attention score)을 계산한다.
-- attention score에 softmax 함수를 적용해, 합이 1이 되는 attention weight($\alpha_{t,i}$)를 계산한다.
-- 각 encoder hidden state에 attention weight를 곱한 후 합산해 context vector를 생성한다.
+- softmax로 attention score를 합이 1이 되는 attention weight($\alpha_{t,i}$)로 변환한다.
+- 각 encoder hidden state에 대응되는 attention weight를 곱한 후 합산해 context vector를 생성한다.
 - decoder는 계산된 context vector를 활용하여 다음 토큰($y_t$)을 예측한다.
 
 ## 13/ How do transformers improve on traditional Seq2Seq models?
