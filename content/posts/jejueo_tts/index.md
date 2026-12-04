@@ -76,13 +76,13 @@ glow-tts-dialect
 4. 음성 파일의 sampling rate와 duration을 확인하여 TTS 모델 학습에 좋은 데이터셋인지 파악했다. 모든 음성 파일의 sampling rate는 44100 hz로,  보편적인 sampling rate였다.  모델 학습 중에 22050 hz로 resampling해줬다. 
 모든 음성 파일의 duration 분포를 plot한 결과, duration이 긴 편, 짧은 편이 골고루 분포되어 있어 좋은 데이터셋이라고 파악했다. 
 
-<img width="500" height="auto" alt="" src="image_2.png" />
+<img width="450" height="auto" alt="" src="image_2.png" />
 
-<img width="500" height="auto" alt="" src="image_3.png" />
+<img width="450" height="auto" alt="" src="image_3.png" />
 
 ### 2-2. Glow-TTS 모델 훈련 (`glow-tts.ipynb`)
 
-<img width="500" height="auto" alt="" src="image_4.png" />
+<img width="250" height="auto" alt="" src="image_4.png" />
 
 Coqui TTS에서 제공하는 TTS 모델을 사용했다. (`pip install TTS`)
 
